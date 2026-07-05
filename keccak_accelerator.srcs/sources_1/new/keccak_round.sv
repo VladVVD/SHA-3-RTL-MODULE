@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-typedef logic [4:0][4:0][63:0] keccak_state;
+import keccak_pkg::*;
 
 module keccak_round(
     input  keccak_state state_in,
@@ -30,14 +30,6 @@ module keccak_round(
     end
     
     keccak_state rho_out;
-    
-    localparam int RHO_OFFSET[5][5] = '{
-        '{0, 36, 3, 41, 18},
-        '{1, 44, 10, 45, 2},
-        '{62, 6, 43, 15, 61},
-        '{28, 55, 25, 21, 56},
-        '{27, 20, 39, 8, 14}
-    };
     
     // Rho
     always_comb begin
