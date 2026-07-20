@@ -52,7 +52,7 @@ module keccak_core(
                 valid_n = 1'b0;
                 
                 if (start) begin
-                    matrix_p = state_in;
+                    matrix_n = state_in;
                     round_n = 5'd0;
                     state_n = CALC;
                  end

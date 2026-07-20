@@ -37,7 +37,7 @@ module keccak_round(
             for (int y = 0; y < 5; y++) begin
                 int S;
                 S = RHO_OFFSET[x][y];
-                rho_out[x][y] = (theta_out[x][y] << S) | (theta_out[x][y] >> (64 - S));
+                rho_out[x][y] = (S == 0) ? theta_out[x][y] : (theta_out[x][y] << S) | (theta_out[x][y] >> (64 - S));
             end
         end
     end
@@ -48,10 +48,7 @@ module keccak_round(
     always_comb begin
         for (int x = 0; x < 5; x++) begin
             for (int y = 0; y < 5; y++) begin
-                int x_new, y_new;
-                x_new = (x + 3 * y) % 5;
-                y_new = x;
-                pi_out[x][y] = rho_out[x_new][y_new];
+                pi_out[x][y] = rho_out[(x + 3 * y) % 5][x];
             end
         end
     end
