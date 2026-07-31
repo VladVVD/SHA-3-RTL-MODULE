@@ -16,3 +16,7 @@
 *_bsp/
 *.elf
 *.bin
+keccak.gen/
+keccak.tmp/
+_ide/
+.rigel_lopper/
