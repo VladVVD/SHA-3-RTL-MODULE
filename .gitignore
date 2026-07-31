@@ -1,4 +1,6 @@
 *.jou
+*.o
+*.d
 *.log
 *.str
 *.pb
