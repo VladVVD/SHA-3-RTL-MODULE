@@ -18,7 +18,11 @@
 *_bsp/
 *.elf
 *.bin
+keccak/
 keccak.gen/
 keccak.tmp/
 _ide/
 .rigel_lopper/
+keccak_application/build/
+keccak_application/Debug/
+keccak_application/Release/
