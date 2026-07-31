@@ -9,7 +9,7 @@ module sha_3_256(
     input logic [63:0] data_in,
     input logic start,
     input logic is_last,
-    input  logic [2:0] last_byte_cnt,
+    input logic [2:0] last_byte_cnt,
     
     output logic [255:0] hash_out,
     
